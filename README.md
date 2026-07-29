@@ -1,25 +1,140 @@
-Zeronet Control - SMS Remote Device Management
-Zeronet Control is an Android application that allows you to remotely manage and control your device using SMS commands. It's designed to be a personal security tool, helping you locate, lock, or wipe your phone if it's lost or stolen, all without needing an internet connection.
+# 📱 ZeroNet Control
 
-Core Features
-•Remote Control via SMS: Send commands to your phone from any other phone.
-•No Internet Required: All commands are processed via the cellular network.
-•Secure Authentication: Commands are protected by a unique prefix and a user-defined secret code.
-•Stealth Operation: Command SMS messages are intercepted and hidden from the default messaging app.
-•Confirmation Responses: The device sends a confirmation SMS back to a pre-configured emergency number upon command execution.
-•Device Admin Privileges: Utilizes Device Administrator permissions to perform sensitive tasks like locking the screen and wiping data.
+An Android-based remote device management application that enables users to securely control and manage their smartphones using **SMS commands**, without requiring an internet connection.
 
-All commands must be prefixed with your secret code. The format is SECRET_CODE#COMMAND.     
+Designed as a lightweight security solution, ZeroNet Control allows users to locate, secure, and manage a lost or inaccessible Android device through predefined SMS commands.
 
-How to Use
-1.From a different phone, send an SMS to the device running Zeronet Control.
-2.Use the format SECRET_CODE#COMMAND. For example, if your code is 1234, send 1234#LOCK.
-3.The device will execute the command and send a confirmation to your emergency number.
+---
 
-⚠️ Important Considerations
+## 🚀 Overview
 
-•SIM Swap Detection: On modern Android versions (Android 10+), apps can no longer access the SIM serial number for security reasons. Therefore, the SIM swap detection feature will not work on these devices, but all other features will remain functional.
-•WIPE Command: The factory reset command is irreversible. Use it with extreme caution.
-•Permissions: If you deny any permissions during setup, the corresponding features will fail to work. You can grant them later from your phone's settings menu.
+ZeroNet Control provides offline remote device management by leveraging Android's SMS capabilities. The application continuously listens for authenticated SMS commands and performs predefined actions such as retrieving device information, executing remote commands, and improving device recovery in situations where internet connectivity is unavailable.
 
-Contributions are welcome! If you have ideas for new features or improvements, feel free to fork the repository and submit a pull request
+---
+
+## ✨ Features
+
+- 📩 Remote device management through SMS commands
+- 🔒 Secure command execution using predefined authentication
+- 📍 Retrieve device information remotely
+- ⚡ Operates without an internet connection
+- 📱 Lightweight Android application
+- 🔄 Automatic background service execution
+- 🚀 Boot receiver for persistent functionality after device restart
+- 📡 SMS receiver for real-time command processing
+
+---
+
+## 🛠 Tech Stack
+
+- Java
+- Android Studio
+- Android SDK
+- SMS Manager API
+- Broadcast Receivers
+- Background Services
+- XML
+- Gradle
+- Git
+- GitHub
+
+---
+
+## 📂 Project Structure
+
+```
+ZeroNet-Control
+│
+├── app
+│   ├── src
+│   │   ├── main
+│   │   │   ├── java
+│   │   │   │   └── com.zeronetcontrol
+│   │   │   │       ├── MainActivity.java
+│   │   │   │       ├── smsreceiver.java
+│   │   │   │       ├── bootreceiver.java
+│   │   │   │       └── CommandExecutionService.java
+│   │   │   ├── res
+│   │   │   └── AndroidManifest.xml
+│
+├── gradle
+├── build.gradle
+└── README.md
+```
+
+---
+
+## ⚙️ Installation
+
+1. Clone the repository
+
+```bash
+git clone https://github.com/aymanzaara-tech/ZeroNet-Control.git
+```
+
+2. Open the project in Android Studio.
+
+3. Allow Gradle to sync.
+
+4. Build and run the application on an Android device or emulator.
+
+---
+
+## 📱 How It Works
+
+1. Install the application on the target Android device.
+2. Configure the authorized mobile number.
+3. Send predefined SMS commands from the authorized number.
+4. The application receives the SMS through a Broadcast Receiver.
+5. Commands are validated and executed by the background service.
+6. The device performs the requested action and responds when applicable.
+
+---
+
+## 💡 Use Cases
+
+- Lost phone recovery
+- Offline remote device management
+- Emergency device access
+- Device security
+- Educational demonstration of Android Broadcast Receivers and Background Services
+
+---
+
+## 👥 Team Project
+
+This project was developed collaboratively as part of an academic team project.
+
+### My Contribution
+
+- Participated in application development and project implementation.
+- Contributed to development, testing, debugging, and documentation.
+- Collaborated using Git and GitHub for version control.
+
+---
+
+## 🔮 Future Enhancements
+
+- Device location using GPS
+- Secure encryption for SMS commands
+- Biometric authentication
+- Remote file management
+- Device locking and unlocking
+- Remote camera capture
+- Improved command customization
+
+---
+
+## 📄 License
+
+This project is intended for educational purposes.
+
+---
+
+## 👤 Author
+
+**Ayman Zaara A**
+
+GitHub: https://github.com/aymanzaara-tech
+
+LinkedIn: https://linkedin.com/in/ayman-zaara-a-a8980230
